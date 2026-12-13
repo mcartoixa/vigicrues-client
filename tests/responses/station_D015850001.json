@@ -1,0 +1,66 @@
+{
+    "CdStationHydro": "D015850001",
+    "LbStationHydro": "Monceau-St-Waast",
+    "LbCoursEau": "Tarsy",
+    "CdStationHydroAncienRef": null,
+    "CoordStationHydro": {
+        "CoordXStationHydro": "761057",
+        "CoordYStationHydro": "7008766"
+    },
+    "CdCommune": "59406",
+    "Evenement": [],
+    "VigilanceCrues": {
+        "StationPrevision": false,
+        "Photo": "f",
+        "ZoomInitial": "3",
+        "PereBoitEntVigiCru": {
+            "CdEntVigiCru": "29",
+            "Link": "services/bulletin.json?CdEntVigiCru=29"
+        },
+        "CruesHistoriques": [],
+        "StationsBassin": [
+            {
+                "CdStationHydro": "D019701001",
+                "LbStationHydro": "Maubeuge",
+                "LbCoursEau": "Flamenne",
+                "idspc": "29",
+                "Link": "services/station.json?CdStationHydro=D019701001"
+            },
+            {
+                "CdStationHydro": "D016221001",
+                "LbStationHydro": "Berlaimont",
+                "LbCoursEau": "Sambre canalisée",
+                "idspc": "29",
+                "Link": "services/station.json?CdStationHydro=D016221001"
+            },
+            {
+                "CdStationHydro": "D019801201",
+                "LbStationHydro": "Louvroil",
+                "LbCoursEau": "Sambre canalisée",
+                "idspc": "29",
+                "Link": "services/station.json?CdStationHydro=D019801201"
+            },
+            {
+                "CdStationHydro": "D019223001",
+                "LbStationHydro": "Marpent",
+                "LbCoursEau": "Sambre canalisée",
+                "idspc": "29",
+                "Link": "services/station.json?CdStationHydro=D019223001"
+            },
+            {
+                "CdStationHydro": "D019801101",
+                "LbStationHydro": "Maubeuge [aval écluse]",
+                "LbCoursEau": "Sambre canalisée",
+                "idspc": "29",
+                "Link": "services/station.json?CdStationHydro=D019801101"
+            }
+        ],
+        "FluxDonnees": {
+            "Observations": {
+                "Hauteurs": "services/observations.json/index.php?CdStationHydro=D015850001\u0026FormatDate=iso",
+                "Debits": "services/observations.json/index.php?CdStationHydro=D015850001\u0026FormatDate=iso\u0026GrdSerie=Q"
+            }
+        }
+    },
+    "VersionFlux": "Beta 0.3k"
+}

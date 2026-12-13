@@ -67,6 +67,7 @@ asyncio.run(main())
 | `get_station(station)` | Details of a station: river, territory, historical floods, stations of the basin |
 | `get_territory(territory)` | A flood vigilance territory and its river sections |
 | `get_river_section(section)` | A river section, its territory and its stations |
+| `get_station_river_section(station)` | The river section of a station, or `None` if it is in none |
 | `get_territories()` | All the flood vigilance territories: code and name |
 | `get_river_sections()` | All the river sections: code and name |
 | `get_stations()` | All the stations: code, name and river |
@@ -89,6 +90,16 @@ async with VigicruesClient() as client:
 for station in stations:
     if station.river == "Canche":
         print(station.code, station.name)
+```
+
+Vigilance levels apply to river sections: `get_station_river_section` finds the one of a station
+(2 requests).
+
+```python
+async with VigicruesClient() as client:
+    section = await client.get_station_river_section("E540031001")
+    if section is not None:
+        vigilance = await client.get_river_section_vigilance(section.code)
 ```
 
 ### HTTP session

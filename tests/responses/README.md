@@ -45,8 +45,10 @@ Vigicrues content is published under the
 | `StaEntVigiCru_all_trimmed.json` | `/services/v1.1/StaEntVigiCru.json` | 200 | `application/json;charset=UTF-8` | 2026-11-23 19:22 UTC |
 | `StaEntVigiCru_E540031001.json` | `/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E540031001&TypEntVigiCru=7` | 200 | `application/json;charset=UTF-8` | 2026-11-21 19:11 UTC |
 | `StaEntVigiCru_unknown.json` | `/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=X000000000&TypEntVigiCru=7` | 200 | `application/json;charset=UTF-8` | 2026-11-21 18:27 UTC |
+| `station_D015850001.json` | `/services/station.json?CdStationHydro=D015850001` | 200 | `application/json` | 2026-12-13 19:04 UTC |
 | `station_E540031001.json` | `/services/station.json?CdStationHydro=E540031001` | 200 | `application/json` | 2026-11-21 19:10 UTC |
 | `station_E541000401.json` | `/services/station.json?CdStationHydro=E541000401` | 200 | `application/json` | 2026-11-21 19:11 UTC |
+| `station_E550572001.json` | `/services/station.json?CdStationHydro=E550572001` | 200 | `application/json` | 2026-12-13 19:03 UTC |
 | `station_invalid.json` | `/services/station.json?CdStationHydro=E54003100` | 200 | `application/json` | 2026-11-22 07:33 UTC |
 | `station_unknown.html` | `/services/station.json?CdStationHydro=X000000000` | 500 | `text/html` | 2026-11-21 18:27 UTC |
 | `TerEntVigiCru_0.json` | `/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=0&TypEntVigiCru=5` | 200 | `application/json;charset=UTF-8` | 2026-11-22 07:03 UTC |
@@ -62,4 +64,6 @@ Vigicrues content is published under the
 | `TronEntVigiCru_P16.json` | `/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=P16&TypEntVigiCru=8` | 200 | `application/json;charset=UTF-8` | 2026-11-22 07:04 UTC |
 | `TronEntVigiCru_RS17.json` | `/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=RS17&TypEntVigiCru=8` | 200 | `application/json;charset=UTF-8` | 2026-11-22 09:14 UTC |
 | `TronEntVigiCru_territory_25.json` | `/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=25&TypEntVigiCru=5` | 200 | `application/json;charset=UTF-8` | 2026-11-22 07:03 UTC |
+| `TronEntVigiCru_territory_29.json` | `/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=29&TypEntVigiCru=5` | 200 | `application/json;charset=UTF-8` | 2026-12-13 19:03 UTC |
+| `TronEntVigiCru_territory_999.json` | `/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=999&TypEntVigiCru=5` | 200 | `application/json;charset=UTF-8` | 2026-12-13 19:03 UTC |
 | `TronEntVigiCru_unknown.json` | `/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=MP6&TypEntVigiCru=8` | 200 | `application/json;charset=UTF-8` | 2026-11-21 18:27 UTC |

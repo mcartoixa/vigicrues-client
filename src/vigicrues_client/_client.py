@@ -259,14 +259,47 @@ class VigicruesClient:
             territory = parse_river_section(entities[0]).territory_code
             if territory is not None:
                 entity = find_entity(
-                    await self._get_referential(
-                        "TronEntVigiCru.json", territory, EntityType.TERRITORY
-                    ),
-                    section,
+                    await self._get_territory_river_sections(territory), section
                 )
         if entity is None:
             raise VigicruesUnknownValueError(f"Unknown river section {section!r}")
         return parse_river_section(entity)
+
+    async def get_station_river_section(self, station: str) -> RiverSection | None:
+        """Get the river section of a station, the one its vigilance level is for.
+
+        The service does not send the river section with the station: it is looked
+        up among the river sections of the territory of the station (2 requests).
+
+        Args:
+            station: Code of the hydrometric station, e.g. `"E540031001"`.
+
+        Returns:
+            The river section, with its territory and its stations, or `None` if
+            the station is in no river section (e.g. `"E550572001"`): some
+            stations of the network are not.
+
+        Raises:
+            VigicruesBadValueError: The service rejected the station code: unknown
+                or invalid.
+            VigicruesResponseError: The service rejected the territory of the
+                station.
+            VigicruesError: The river section could not be retrieved.
+        """
+        details = await self.get_station(station)
+        try:
+            entities = await self._get_territory_river_sections(details.territory_code)
+        except VigicruesBadValueError as error:
+            # The station code was accepted: the service contradicts itself.
+            raise VigicruesResponseError(
+                f"Territory {details.territory_code!r} of station {station!r}"
+                f" rejected: {error}"
+            ) from error
+        for entity in entities:
+            river_section = parse_river_section(entity)
+            if any(s.code == details.code for s in river_section.stations):
+                return river_section
+        return None
 
     async def get_territories(self) -> tuple[TerritorySummary, ...]:
         """Get all the flood vigilance territories.
@@ -433,6 +466,14 @@ class VigicruesClient:
             {"CdEntVigiCru": code, "TypEntVigiCru": entity_type.value},
         )
         return get_entities(data)
+
+    async def _get_territory_river_sections(
+        self, territory: str
+    ) -> list[dict[str, object]]:
+        """Return the river sections of a territory, with their stations."""
+        return await self._get_referential(
+            "TronEntVigiCru.json", territory, EntityType.TERRITORY
+        )
 
     async def _get_listing(self, file: str) -> list[dict[str, object]]:
         """Return all the entities of the v1.1 referential."""
