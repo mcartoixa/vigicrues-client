@@ -2,10 +2,10 @@
 
 Real responses from [Vigicrues](https://www.vigicrues.gouv.fr), recorded so that tests can check the
 parsing without calling the service. Files are stored exactly as received, quirks included (git
-treats them as binary to keep their line endings, CRLF in most of them: see `.gitattributes`). The
-service redirected (HTTP 302) the requests to `TerEntVigiCru.json`, `TronEntVigiCru.json` and
-`StaEntVigiCru.json` (to `/services/<name>.json`), `observations.json` and `station.json` (to
-`/services/<name>.json/index.php`), `/services/1/InfoVigiCru.geojson` (to
+treats them as binary to keep their line endings, LF in all of them but `station_unknown.html`:
+see `.gitattributes`). The service redirected (HTTP 302) the requests to `TerEntVigiCru.json`,
+`TronEntVigiCru.json` and `StaEntVigiCru.json` (to `/services/<name>.json`), `observations.json`
+and `station.json` (to `/services/<name>.json/index.php`), `/services/1/InfoVigiCru.geojson` (to
 `/services/InfoVigiCru.geojson`); the status and content type are those of the final response.
 `station_unknown.html` is the generic "Site en maintenance" page: `/bulletin_local/99` and
 `/bulletin_local/0` (unknown territories) got the same bytes on 2026-11-22 08:49 UTC.
