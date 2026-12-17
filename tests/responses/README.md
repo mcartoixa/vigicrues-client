@@ -8,7 +8,10 @@ see `.gitattributes`). The service redirected (HTTP 302) the requests to `TerEnt
 and `station.json` (to `/services/<name>.json/index.php`), `/services/1/InfoVigiCru.geojson` (to
 `/services/InfoVigiCru.geojson`); the status and content type are those of the final response.
 `station_unknown.html` is the generic "Site en maintenance" page: `/bulletin_local/99` and
-`/bulletin_local/0` (unknown territories) got the same bytes on 2026-11-22 08:49 UTC.
+`/bulletin_local/0` (unknown territories) got the same bytes on 2026-11-22 08:49 UTC. `maintenance.html` is
+the home page of the degraded site served during the maintenance of 2026-12-17: the service redirected
+(HTTP 302) all the requests under `/services/` and `/bulletin_local/` to it, while unknown paths still
+got HTTP 404.
 
 Exceptions:
 
@@ -31,6 +34,7 @@ Vigicrues content is published under the
 | `bulletin_local_25.html` | `/bulletin_local/25` | 200 | `text/html; charset=UTF-8` | 2026-11-22 08:49 UTC |
 | `bulletin_local_29.html` | `/bulletin_local/29` | 200 | `text/html; charset=UTF-8` | 2026-11-22 08:49 UTC |
 | `InfoVigiCru_trimmed.geojson` | `/services/1/InfoVigiCru.geojson` | 200 | `application/json; charset=utf-8` | 2026-11-22 08:16 UTC |
+| `maintenance.html` | `/` | 200 | `text/html` | 2026-12-17 17:30 UTC |
 | `observations_E540031001_Q_trimmed.json` | `/services/observations.json?CdStationHydro=E540031001&GrdSerie=Q&FormatDate=iso` | 200 | `application/json` | 2026-11-21 19:06 UTC |
 | `observations_O262002001_Q.json` | `/services/observations.json?CdStationHydro=O262002001&GrdSerie=Q&FormatDate=iso` | 200 | `application/json` | 2026-11-21 19:06 UTC |
 | `observations_O262002001.json` | `/services/observations.json?CdStationHydro=O262002001&FormatDate=iso` | 200 | `application/json` | 2026-11-21 18:55 UTC |

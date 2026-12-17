@@ -8,7 +8,7 @@ from aiohttp.test_utils import TestServer
 
 from vigicrues_client import VigicruesClient
 
-from .support import Response, Serve, Served
+from .support import Redirect, Response, Serve, Served
 
 # Vigicrues answers HTTP 429 after about 10 quick requests.
 LIVE_TEST_DELAY = 3.0
@@ -28,7 +28,7 @@ async def serve() -> AsyncIterator[Serve]:
             status: int,
             content_type: str,
             body: bytes,
-            routes: Mapping[str, Response] | None = None,
+            routes: Mapping[str, Response | Redirect] | None = None,
         ) -> Served:
             default = Response(status, content_type, body)
             responses = routes or {}
@@ -39,6 +39,8 @@ async def serve() -> AsyncIterator[Serve]:
                 response = responses.get(
                     request.path_qs, responses.get(request.path, default)
                 )
+                if isinstance(response, Redirect):
+                    raise web.HTTPFound(response.location)
                 return web.Response(
                     status=response.status,
                     body=response.body,

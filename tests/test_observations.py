@@ -9,10 +9,11 @@ from vigicrues_client import (
     VigicruesApiError,
     VigicruesBadValueError,
     VigicruesClient,
+    VigicruesConnectionError,
     VigicruesResponseError,
 )
 
-from .support import Serve, recorded
+from .support import MAINTENANCE_PAGE, MAINTENANCE_REDIRECT, Serve, recorded
 
 
 def _payload(observations: list[dict[str, object]], quantity: str = "H") -> bytes:
@@ -113,6 +114,17 @@ async def test_get_observations_raises_bad_value_for_unknown_station(
         await client.get_observations("X000000000")
 
     assert error_info.value.message == "Code de station inconnu"
+
+
+async def test_get_observations_raises_connection_error_during_maintenance(
+    serve: Serve,
+) -> None:
+    client, _ = await serve(
+        *MAINTENANCE_PAGE, {"/services/observations.json": MAINTENANCE_REDIRECT}
+    )
+
+    with pytest.raises(VigicruesConnectionError, match="unavailable"):
+        await client.get_observations("E540031001")
 
 
 async def test_get_observations_passes_other_api_errors_on(serve: Serve) -> None:

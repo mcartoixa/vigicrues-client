@@ -119,7 +119,7 @@ All the errors derive from `VigicruesError`:
 
 | Error | Raised when |
 |---|---|
-| `VigicruesConnectionError` | The service could not be reached or did not answer in time (`timeout` argument of the client, in seconds) |
+| `VigicruesConnectionError` | The service could not be reached, did not answer in time (`timeout` argument of the client, in seconds), or is unavailable: under maintenance, or HTTP 502, 503 or 504 |
 | `VigicruesRateLimitError` | The service refused the request: too many requests (HTTP 429). Avoid bursts of requests |
 | `VigicruesBadValueError` | The service rejected a code: unknown or invalid (it does not tell them apart) |
 | `VigicruesUnknownValueError` | The service sent nothing for a code that it did not reject |

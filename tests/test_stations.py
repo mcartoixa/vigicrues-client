@@ -5,11 +5,19 @@ from vigicrues_client import (
     HistoricalFlood,
     VigicruesBadValueError,
     VigicruesClient,
+    VigicruesConnectionError,
     VigicruesRateLimitError,
     VigicruesResponseError,
 )
 
-from .support import JSON_UTF8, Response, Serve, recorded
+from .support import (
+    JSON_UTF8,
+    MAINTENANCE_PAGE,
+    MAINTENANCE_REDIRECT,
+    Response,
+    Serve,
+    recorded,
+)
 
 STATION_UNKNOWN = Response(500, "text/html", recorded("station_unknown.html"))
 REFERENTIAL_PATH = "/services/v1.1/StaEntVigiCru.json"
@@ -90,6 +98,24 @@ async def test_get_station_raises_bad_value_for_invalid_code(serve: Serve) -> No
 
     assert error_info.value.message == "Paramètre CdStationHydro invalide"
     assert requests == ["/services/station.json?CdStationHydro=E54003100"]
+
+
+async def test_get_station_raises_connection_error_during_maintenance(
+    serve: Serve,
+) -> None:
+    client, requests = await serve(
+        *MAINTENANCE_PAGE,
+        {
+            "/services/station.json": MAINTENANCE_REDIRECT,
+            REFERENTIAL_PATH: MAINTENANCE_REDIRECT,
+        },
+    )
+
+    with pytest.raises(VigicruesConnectionError, match="unavailable"):
+        await client.get_station("E540031001")
+
+    # No referential lookup: the service is unavailable, not rejecting the code
+    assert requests == ["/services/station.json?CdStationHydro=E540031001", "/"]
 
 
 async def test_get_station_raises_rate_limit_from_referential(serve: Serve) -> None:

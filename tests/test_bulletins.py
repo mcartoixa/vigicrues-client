@@ -8,13 +8,21 @@ from vigicrues_client import (
     BulletinRiverSection,
     VigicruesBadValueError,
     VigicruesClient,
+    VigicruesConnectionError,
     VigicruesRateLimitError,
     VigicruesResponseError,
     VigicruesUnknownValueError,
     VigilanceLevel,
 )
 
-from .support import JSON_UTF8, Response, Serve, recorded
+from .support import (
+    JSON_UTF8,
+    MAINTENANCE_PAGE,
+    MAINTENANCE_REDIRECT,
+    Response,
+    Serve,
+    recorded,
+)
 
 HTML_UTF8 = "text/html; charset=UTF-8"
 PARIS = ZoneInfo("Europe/Paris")
@@ -194,6 +202,24 @@ async def test_get_territory_bulletin_raises_original_error_for_known_territory(
 
     with pytest.raises(VigicruesResponseError, match="HTTP status 500"):
         await client.get_territory_bulletin("25")
+
+
+async def test_get_territory_bulletin_raises_connection_error_during_maintenance(
+    serve: Serve,
+) -> None:
+    client, requests = await serve(
+        *MAINTENANCE_PAGE,
+        {
+            "/bulletin_local/18": MAINTENANCE_REDIRECT,
+            TERRITORY_PATH: MAINTENANCE_REDIRECT,
+        },
+    )
+
+    # Not parsed as a bulletin, and no referential lookup
+    with pytest.raises(VigicruesConnectionError, match="unavailable"):
+        await client.get_territory_bulletin("18")
+
+    assert requests == ["/bulletin_local/18", "/"]
 
 
 async def test_get_territory_bulletin_raises_rate_limit_from_referential(

@@ -6,7 +6,11 @@ class VigicruesError(Exception):
 
 
 class VigicruesConnectionError(VigicruesError):
-    """The Vigicrues service could not be reached or did not answer in time."""
+    """The Vigicrues service could not be reached or is unavailable.
+
+    For instance no answer in time, the service under maintenance, or HTTP 502, 503
+    or 504.
+    """
 
 
 class VigicruesRateLimitError(VigicruesError):

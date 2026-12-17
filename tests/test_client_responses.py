@@ -12,7 +12,14 @@ from vigicrues_client import (
     VigicruesResponseError,
 )
 
-from .support import JSON_UTF8, Serve, recorded
+from .support import (
+    JSON_UTF8,
+    MAINTENANCE_PAGE,
+    MAINTENANCE_REDIRECT,
+    Redirect,
+    Serve,
+    recorded,
+)
 
 
 async def test_get_json_returns_data(serve: Serve) -> None:
@@ -136,3 +143,60 @@ async def test_get_json_raises_when_service_unreachable() -> None:
             await client._get_json("data")
 
     assert isinstance(error_info.value.__cause__, aiohttp.ClientConnectionError)
+
+
+@pytest.mark.parametrize("status", [502, 503, 504])
+async def test_get_json_raises_connection_error_when_service_unavailable(
+    serve: Serve, status: int
+) -> None:
+    client, _ = await serve(status, "text/html", b"")
+
+    with pytest.raises(
+        VigicruesConnectionError, match=f"unavailable \\(HTTP status {status}\\)"
+    ):
+        await client._get_json("data")
+
+
+async def test_get_json_raises_connection_error_when_under_maintenance(
+    serve: Serve,
+) -> None:
+    client, requests = await serve(*MAINTENANCE_PAGE, {"/data": MAINTENANCE_REDIRECT})
+
+    with pytest.raises(
+        VigicruesConnectionError, match="unavailable \\(redirected to its home page\\)"
+    ):
+        await client._get_json("data")
+
+    assert requests == ["/data", "/"]
+
+
+async def test_get_html_raises_connection_error_when_under_maintenance(
+    serve: Serve,
+) -> None:
+    client, _ = await serve(*MAINTENANCE_PAGE, {"/page": MAINTENANCE_REDIRECT})
+
+    with pytest.raises(VigicruesConnectionError, match="redirected to its home page"):
+        await client._get_html("page")
+
+
+async def test_get_json_follows_redirects_within_service(serve: Serve) -> None:
+    # The service redirects some requests, e.g. to /services/<name>.json/index.php
+    client, requests = await serve(
+        200,
+        JSON_UTF8,
+        recorded("TronEntVigiCru_AP16.json"),
+        {"/data": Redirect("/data/index.php")},
+    )
+
+    data = await client._get_json("data")
+
+    assert isinstance(data, dict)
+    assert requests == ["/data", "/data/index.php"]
+
+
+async def test_get_html_returns_home_page_when_requested(serve: Serve) -> None:
+    client, _ = await serve(*MAINTENANCE_PAGE)
+
+    body, _ = await client._get_html("")
+
+    assert body == MAINTENANCE_PAGE.body

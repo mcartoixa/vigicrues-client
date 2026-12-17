@@ -25,6 +25,19 @@ class Response(NamedTuple):
     body: bytes
 
 
+class Redirect(NamedTuple):
+    """Redirection (HTTP 302) of the local server."""
+
+    location: str
+
+
+MAINTENANCE_PAGE = Response(200, "text/html", recorded("maintenance.html"))
+"""Home page of the degraded site, served during maintenance."""
+
+MAINTENANCE_REDIRECT = Redirect("/")
+"""Sent during maintenance to the requests to the service."""
+
+
 class Served(NamedTuple):
     """A client to a local server, started by `Serve`."""
 
@@ -37,7 +50,8 @@ class Serve(Protocol):
     """Start a local server answering with the given response.
 
     `routes` maps request paths (e.g. `"/services/station.json"`), or paths with
-    their query string (preferred when both match), to other responses.
+    their query string (preferred when both match), to other responses or to
+    redirections.
     """
 
     def __call__(
@@ -45,5 +59,5 @@ class Serve(Protocol):
         status: int,
         content_type: str,
         body: bytes,
-        routes: Mapping[str, Response] | None = None,
+        routes: Mapping[str, Response | Redirect] | None = None,
     ) -> Awaitable[Served]: ...

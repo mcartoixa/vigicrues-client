@@ -58,6 +58,16 @@ _USER_AGENT = (
     " (+https://github.com/mcartoixa/vigicrues-client)"
 )
 
+# The service, or a gateway in front of it, is down or overloaded. HTTP 500 is not
+# among them: the service also answers some unknown codes with it.
+_UNAVAILABLE_STATUSES = frozenset(
+    {
+        HTTPStatus.BAD_GATEWAY,
+        HTTPStatus.SERVICE_UNAVAILABLE,
+        HTTPStatus.GATEWAY_TIMEOUT,
+    }
+)
+
 
 class _Content(NamedTuple):
     """Content of a successful response."""
@@ -515,9 +525,21 @@ class VigicruesClient:
                     raise VigicruesRateLimitError(f"Too many requests for {path}")
                 if response.status == HTTPStatus.NOT_FOUND:
                     raise VigicruesNotFoundError(f"HTTP status 404 for {path}")
+                if response.status in _UNAVAILABLE_STATUSES:
+                    raise VigicruesConnectionError(
+                        f"Vigicrues is unavailable (HTTP status {response.status})"
+                        f" for {path}"
+                    )
                 if not response.ok:
                     raise VigicruesResponseError(
                         f"HTTP status {response.status} for {path}"
+                    )
+                # During maintenance, the service redirects its requests to its
+                # home page, which then tells that it is degraded.
+                if response.history and str(response.url) == f"{self._base_url}/":
+                    raise VigicruesConnectionError(
+                        f"Vigicrues is unavailable (redirected to its home page)"
+                        f" for {path}"
                     )
                 return _Content(
                     response.content_type, response.charset, await response.read()
