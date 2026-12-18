@@ -17,6 +17,7 @@ from invoke.tasks import task
 PROJECT_NAME = "vigicrues-client"
 
 ROOT_PATH = Path(__file__).parent
+DOCUMENTATION_TEMPLATES_PATH = ROOT_PATH / "docs" / "templates"
 BUILD_LOG_PATH = ROOT_PATH / "build.log"
 BUILD_OUTPUT_PATH = ROOT_PATH / "tmp"
 BUILD_TEST_INTERMEDIATE_OUTPUT_PATH = BUILD_OUTPUT_PATH / "tst"
@@ -138,6 +139,7 @@ def document(c: Context) -> None:
         c,
         "pdoc vigicrues_client --docformat google"
         f' --footer-text "{PROJECT_NAME} {importlib.metadata.version(PROJECT_NAME)}"'
+        f' --template-directory "{DOCUMENTATION_TEMPLATES_PATH}"'
         f' --output-directory "{BUILD_DOCUMENTATION_ARTEFACTS_OUTPUT_PATH}"',
     )
     # pdoc exits with 0 on warnings (e.g. a README marker not found by an include

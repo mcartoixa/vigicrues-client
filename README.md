@@ -4,6 +4,7 @@
 [![PyPI - License](https://img.shields.io/pypi/l/vigicrues-client)](https://github.com/mcartoixa/vigicrues-client/blob/main/LICENSE)
 [![GitHub Actions](https://img.shields.io/github/actions/workflow/status/mcartoixa/vigicrues-client/build.yml?branch=main)](https://github.com/mcartoixa/vigicrues-client/actions/workflows/build.yml)
 [![Codecov](https://img.shields.io/codecov/c/gh/mcartoixa/vigicrues-client)](https://app.codecov.io/gh/mcartoixa/vigicrues-client)
+[![Documentation](https://img.shields.io/badge/docs-API%20reference-blue)](https://mcartoixa.github.io/vigicrues-client/)
 
 <!-- docs:start -->
 
