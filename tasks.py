@@ -1,6 +1,7 @@
 """Build tasks, run by build.cmd / build.sh with Invoke (`uv run invoke --list`)."""
 
 import functools
+import importlib.metadata
 import re
 import shutil
 import sys
@@ -9,6 +10,8 @@ from typing import TextIO
 from xml.etree import ElementTree
 
 from invoke.context import Context
+from invoke.exceptions import Exit
+from invoke.runners import Result
 from invoke.tasks import task
 
 PROJECT_NAME = "vigicrues-client"
@@ -18,6 +21,7 @@ BUILD_LOG_PATH = ROOT_PATH / "build.log"
 BUILD_OUTPUT_PATH = ROOT_PATH / "tmp"
 BUILD_TEST_INTERMEDIATE_OUTPUT_PATH = BUILD_OUTPUT_PATH / "tst"
 BUILD_BINARY_ARTEFACTS_OUTPUT_PATH = BUILD_OUTPUT_PATH / "out" / "bin"
+BUILD_DOCUMENTATION_ARTEFACTS_OUTPUT_PATH = BUILD_OUTPUT_PATH / "out" / "doc"
 
 _ANSI_ESCAPE_SEQUENCE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
@@ -51,9 +55,9 @@ def _echo(message: str) -> None:
     output.flush()
 
 
-def _run(c: Context, command: str, env: dict[str, str] | None = None) -> None:
+def _run(c: Context, command: str, env: dict[str, str] | None = None) -> Result:
     _echo(f"> {command}")
-    c.run(
+    return c.run(
         command,
         env=env or {},
         out_stream=_BuildOutput(sys.stdout),
@@ -128,6 +132,22 @@ def analyze(c: Context) -> None:
 
 
 @task
+def document(c: Context) -> None:
+    """Generate the API reference (HTML) in tmp/out/doc/, failing on pdoc warnings."""
+    result = _run(
+        c,
+        "pdoc vigicrues_client --docformat google"
+        f' --footer-text "{PROJECT_NAME} {importlib.metadata.version(PROJECT_NAME)}"'
+        f' --output-directory "{BUILD_DOCUMENTATION_ARTEFACTS_OUTPUT_PATH}"',
+    )
+    # pdoc exits with 0 on warnings (e.g. a README marker not found by an include
+    # directive), which it writes to stderr.
+    if result.stderr:
+        _echo("pdoc reported warnings")
+        raise Exit(code=1)
+
+
+@task
 def package(c: Context) -> None:
     """Build the wheel and the source distribution in tmp/out/bin/."""
     _run(
@@ -147,6 +167,6 @@ def rebuild(c: Context) -> None:
     """Clean, then build."""
 
 
-@task(pre=[rebuild, package])
+@task(pre=[rebuild, document, package])
 def release(c: Context) -> None:
-    """Rebuild, then package."""
+    """Rebuild, then document and package."""

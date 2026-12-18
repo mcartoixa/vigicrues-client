@@ -14,7 +14,7 @@ GOTO ARGS
 
 :SHOW_USAGE
 ECHO.
-ECHO Usage: "build [analyze|build|clean|compile|package|rebuild|release|test|test-live] [/log] [/NoPause] [/?]"
+ECHO Usage: "build [analyze|build|clean|compile|document|package|rebuild|release|test|test-live] [/log] [/NoPause] [/?]"
 ECHO.
 ECHO.                /NoPause  - Does not pause after completion
 ECHO.                /log      - Creates an extensive log file
@@ -54,6 +54,7 @@ IF /I "%~1"=="analyze"              SET _TARGET=analyze& SHIFT & GOTO ARGS_PARSE
 IF /I "%~1"=="build"                SET _TARGET=build& SHIFT & GOTO ARGS_PARSE
 IF /I "%~1"=="clean"                SET _TARGET=clean& RMDIR /S /Q .venv 2>nul& SHIFT & GOTO ARGS_PARSE
 IF /I "%~1"=="compile"              SET _TARGET=compile& SHIFT & GOTO ARGS_PARSE
+IF /I "%~1"=="document"             SET _TARGET=document& SHIFT & GOTO ARGS_PARSE
 IF /I "%~1"=="package"              SET _TARGET=package& SHIFT & GOTO ARGS_PARSE
 IF /I "%~1"=="rebuild"              SET _TARGET=rebuild& SHIFT & GOTO ARGS_PARSE
 IF /I "%~1"=="release"              SET _TARGET=release& SHIFT & GOTO ARGS_PARSE

@@ -1,4 +1,9 @@
-"""Asynchronous Python client for Vigicrues, the French flood vigilance service."""
+"""Asynchronous Python client for Vigicrues, the French flood vigilance service.
+
+.. include:: ../../README.md
+   :start-after: <!-- docs:start -->
+   :end-before: <!-- docs:end -->
+"""
 
 from ._client import VigicruesClient
 from ._errors import (

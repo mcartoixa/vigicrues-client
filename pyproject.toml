@@ -1,6 +1,6 @@
 [project]
 name = "vigicrues-client"
-version = "0.6.0"
+version = "0.6.1"
 description = "Asynchronous Python client for Vigicrues, the French flood vigilance service"
 readme = "README.md"
 license = "MIT"
@@ -40,6 +40,7 @@ Changelog = "https://github.com/mcartoixa/vigicrues-client/releases"
 dev = [
     "invoke>=3.0.3",
     "mypy>=2.4.1",
+    "pdoc>=16.0.0",
     "pygount>=3.2.0",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
